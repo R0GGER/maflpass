@@ -1,0 +1,37 @@
+#!/bin/sh
+set -e
+
+case "$generate" in
+  password_hash)
+    if [ -z "$1" ]; then
+      echo "Error: Please provide a password as argument."
+      echo "Usage: docker run --rm -e generate=password_hash ghcr.io/r0gger/maflpass <your_password>"
+      exit 1
+    fi
+    node -e "
+      const c = require('crypto');
+      const s = c.randomBytes(16);
+      c.scrypt(process.argv[1], s, 64, (_, k) =>
+        console.log(s.toString('hex') + ':' + k.toString('hex'))
+      );
+    " "$1"
+    ;;
+  session_password)
+    node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"
+    ;;
+  *)
+    echo "maflpass - Generate secrets for Mafl"
+    echo ""
+    echo "Usage:"
+    echo "  Generate a password hash:"
+    echo "    docker run --rm -e generate=password_hash ghcr.io/r0gger/maflpass <your_password>"
+    echo ""
+    echo "  Generate a session password:"
+    echo "    docker run --rm -e generate=session_password ghcr.io/r0gger/maflpass"
+    echo ""
+    echo "Environment variable 'generate' must be set to one of:"
+    echo "  password_hash      - Hash a password for NUXT_ADMIN_PASSWORD_HASH"
+    echo "  session_password   - Generate a random key for NUXT_SESSION_PASSWORD"
+    exit 1
+    ;;
+esac
