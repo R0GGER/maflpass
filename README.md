@@ -35,6 +35,20 @@ Output:
 2952f1dad4058fa80e24fb92fb99523289d081ba7012c3929007706bbaa77f08
 ```
 
+### Verify a password against a hash
+
+Checks whether a password matches a previously generated hash.
+
+```bash
+docker run --rm -e generate=password_verify ghcr.io/r0gger/maflpass 'your_password' 'salt:hash'
+```
+
+Output:
+
+```
+OK - Password matches hash
+```
+
 ## Quick start with Mafl+
 
 1. Generate both secrets:
