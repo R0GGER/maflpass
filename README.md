@@ -40,7 +40,7 @@ Output:
 Checks whether a password matches a previously generated hash.
 
 ```bash
-docker run --rm -e generate=password_verify ghcr.io/r0gger/maflpass 'your_password' 'salt:hash'
+docker run --rm -e generate=password_verify --pull=always ghcr.io/r0gger/maflpass 'your_password' 'salt:hash'
 ```
 
 Output:
