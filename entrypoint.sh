@@ -5,7 +5,7 @@ case "$generate" in
   password_hash)
     if [ -z "$1" ]; then
       echo "Error: Please provide a password as argument."
-      echo "Usage: docker run --rm -e generate=password_hash ghcr.io/r0gger/maflpass <your_password>"
+      echo "Usage: docker run --rm -e generate=password_hash ghcr.io/r0gger/maflpass '<your_password>'"
       exit 1
     fi
     node -e "
@@ -24,7 +24,7 @@ case "$generate" in
     echo ""
     echo "Usage:"
     echo "  Generate a password hash:"
-    echo "    docker run --rm -e generate=password_hash ghcr.io/r0gger/maflpass <your_password>"
+    echo "    docker run --rm -e generate=password_hash ghcr.io/r0gger/maflpass '<your_password>'"
     echo ""
     echo "  Generate a session password:"
     echo "    docker run --rm -e generate=session_password ghcr.io/r0gger/maflpass"

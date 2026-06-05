@@ -10,8 +10,10 @@ No local Node.js install required - just Docker.
 Creates a scrypt hash for the `NUXT_ADMIN_PASSWORD_HASH` environment variable.
 
 ```bash
-docker run --rm -e generate=password_hash --pull=always ghcr.io/r0gger/maflpass <your_password>
+docker run --rm -e generate=password_hash --pull=always ghcr.io/r0gger/maflpass 'your_password'
 ```
+
+> **Note:** Always wrap your password in single quotes (`'...'`) to prevent the shell from interpreting special characters like `#`, `!`, `$`, or spaces.
 
 Output:
 
@@ -38,7 +40,7 @@ Output:
 1. Generate both secrets:
 
 ```bash
-docker run --rm -e generate=password_hash --pull=always ghcr.io/r0gger/maflpass your-password
+docker run --rm -e generate=password_hash --pull=always ghcr.io/r0gger/maflpass 'your-password'
 docker run --rm -e generate=session_password --pull=always ghcr.io/r0gger/maflpass
 ```
 
